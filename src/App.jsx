@@ -6,7 +6,6 @@ import ApiData from './components/ApiData'
 import './styles/App.css'
 
 function App() {
-  // State untuk menyimpan data todos
   const [todos, setTodos] = useState(() => {
     const savedTodos = localStorage.getItem('todos')
     return savedTodos ? JSON.parse(savedTodos) : []
@@ -15,12 +14,10 @@ function App() {
   const [activeTab, setActiveTab] = useState('todos')
   const [loading, setLoading] = useState(false)
 
-  // Simpan ke localStorage setiap todos berubah
   useEffect(() => {
     localStorage.setItem('todos', JSON.stringify(todos))
   }, [todos])
 
-  // CREATE - Tambah todo baru
   const addTodo = (todoData) => {
     const newTodo = {
       id: Date.now(),
@@ -33,7 +30,6 @@ function App() {
     setTodos([newTodo, ...todos])
   }
 
-  // UPDATE - Edit todo
   const editTodo = (id, updatedData) => {
     setTodos(todos.map(todo => 
       todo.id === id 
@@ -42,14 +38,12 @@ function App() {
     ))
   }
 
-  // DELETE - Hapus todo
   const deleteTodo = (id) => {
     if (window.confirm('Apakah Anda yakin ingin menghapus tugas ini?')) {
       setTodos(todos.filter(todo => todo.id !== id))
     }
   }
 
-  // Toggle completed status
   const toggleComplete = (id) => {
     setTodos(todos.map(todo =>
       todo.id === id
